@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Upload</title>
+</head>
+<body>
+
+<h2>Prueba subida XML</h2>
+
+<input type="file" id="xmlFile">
+<button onclick="uploadFile()">Enviar</button>
+
+<pre id="resultado"></pre>
+
+<script>
+async function uploadFile() {
+    const fileInput = document.getElementById("xmlFile");
+    const formData = new FormData();
+    formData.append("file", fileInput.files[0]);
+
+    const response = await fetch("http://localhost:3000/upload", {
+        method: "POST",
+        body: formData
+    });
+
+    const data = await response.json();
+    document.getElementById("resultado").innerText =
+        JSON.stringify(data, null, 2);
+}
+</script>
+
+</body>
+</html>
